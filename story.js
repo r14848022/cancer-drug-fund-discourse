@@ -11,14 +11,14 @@
  if(root.lang!=='en'&&saved('cdf-lang')==='en')location.replace('en.html'+location.hash);
  const stories=[...document.querySelectorAll('.story-grid')],charts=[...document.querySelectorAll('#s5,#s6')];
  const mobile=matchMedia('(max-width: 700px)');
- let mobileLayout=false;
+ let mobileLayout=null;
  const moves=[],inlineBlocks=[];
  // Move the actual visual nodes, preserving existing links, listeners and desktop markup.
- function inlineAt(story,step,nodes){
+ function inlineAt(story,step,nodes,kind){
   const candidates=[...story.querySelectorAll('.story-copy [data-story-step="'+step+'"]')];
   const marker=candidates[candidates.length-1];
   const present=nodes.filter(Boolean);if(!marker||!present.length)return;
-  const box=document.createElement('div');box.className='story-visual story-inline';
+  const box=document.createElement('div');box.className='story-visual story-inline editorial-insert '+kind;
   marker.before(box);inlineBlocks.push(box);
   for(const node of present){
    const anchor=document.createComment('desktop-visual-position');
@@ -26,28 +26,25 @@
   }
  }
  function layoutMobile(){
-  if(mobile.matches===mobileLayout)return;
-  mobileLayout=mobile.matches;
-  if(!mobileLayout){
-   moves.splice(0).reverse().forEach(([node,anchor])=>anchor.replaceWith(node));
-   inlineBlocks.splice(0).forEach(box=>box.remove());
-   stories.forEach(s=>s.classList.remove('story-mobile'));
-   return;
-  }
+  const narrow=mobile.matches;
+  if(narrow===mobileLayout)return;
+  mobileLayout=narrow;
+  moves.splice(0).reverse().forEach(([node,anchor])=>anchor.replaceWith(node));
+  inlineBlocks.splice(0).forEach(box=>box.remove());
   stories.forEach(story=>{
+   story.classList.remove('story-mobile','story-editorial');
    const original=story.querySelector(':scope > .story-visual'),n=Number(story.dataset.story);
    if(!original)return;
-   story.classList.add('story-mobile');
    const q=sel=>original.querySelector(sel);
-   const head=[q('.viz-kicker'),q('.infographic h3')],caption=q('.viz-caption');
-   if(n===1){for(let i=0;i<4;i++)inlineAt(story,i,[q('[data-panel-step="'+i+'"]')]);}
-   else if(n===2){inlineAt(story,0,[...head,q('[data-lit="0"]')]);inlineAt(story,1,[q('[data-lit="1"]')]);inlineAt(story,2,[q('[data-lit="2"]')]);inlineAt(story,3,[q('[data-lit="3"]'),caption]);}
-   else if(n===3||n===4||n===7){
-    const total=n===7?4:3;
-    for(let i=0;i<total;i++){
-     const node=q('[data-lit="'+i+'"]');
-     inlineAt(story,i,[...(i===0?head:[]),node,...(i===total-1?[caption]:[])]);
-    }
+   if(n===7&&!narrow)return;
+   story.classList.add('story-editorial');
+   if(n===1){
+    const kinds=['objectives-insert','observations-insert','reading-insert','steps-insert'];
+    for(let i=0;i<4;i++)inlineAt(story,i+1,[q('[data-panel-step="'+i+'"]')],kinds[i]);
+   }else{
+    const position={2:4,3:2,4:1,7:0}[n];
+    const kind={2:'funding-insert',3:'argument-insert',4:'scope-insert',7:'method-insert'}[n];
+    inlineAt(story,position,[q('.infographic')],kind);
    }
    story.querySelectorAll('.story-inline [data-lit]').forEach(p=>p.classList.remove('lit'));
   });
@@ -61,7 +58,7 @@
  }else{section.querySelectorAll('.grid-table tbody tr').forEach((r,i)=>{r.classList.toggle('chart-stage-muted',stage===0?i!==0:stage===1?i===0:false);r.classList.toggle('chart-stage-focus',stage===0?i===0:stage===1?i>0:false)});section.querySelectorAll('.grid-table thead th').forEach((c,i)=>c.classList.toggle('chart-stage-focus',stage===2&&i>0))}
  }
  function refresh(){root.style.setProperty('--mast-height',document.querySelector('.masthead').getBoundingClientRect().height+'px');layoutMobile();if(mobile.matches){charts.forEach(s=>chart(s,-1));return;}const y=innerHeight*.48;
- stories.forEach(s=>{const i=current([...s.querySelectorAll('[data-story-step]')],y);s.querySelectorAll('[data-panel-step]').forEach(p=>p.classList.toggle('active',+p.dataset.panelStep===Math.min(i,3)));s.querySelectorAll('[data-lit]').forEach(p=>p.classList.toggle('lit',+p.dataset.lit===i||s.dataset.story==='4'&&+p.dataset.lit<=i))});
+ stories.forEach(s=>{if(s.classList.contains('story-editorial'))return;const i=current([...s.querySelectorAll('[data-story-step]')],y);s.querySelectorAll('[data-panel-step]').forEach(p=>p.classList.toggle('active',+p.dataset.panelStep===Math.min(i,3)));s.querySelectorAll('[data-lit]').forEach(p=>p.classList.toggle('lit',+p.dataset.lit===i||s.dataset.story==='4'&&+p.dataset.lit<=i))});
  charts.forEach(s=>{const pts=[...s.querySelectorAll('[data-chart-stage]')];if(!pts.length)return;chart(s,pts[0].getBoundingClientRect().top>y?-1:current(pts,y))})}
  let queued=false;function queue(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;refresh()})}}
  const observer=new IntersectionObserver(queue,{threshold:[0,.1,.5,1]});document.querySelectorAll('[data-story-step],[data-chart-stage]').forEach(p=>observer.observe(p));window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue);mobile.addEventListener('change',queue);new MutationObserver(queue).observe(document.getElementById('timeline'),{childList:true});new MutationObserver(queue).observe(document.getElementById('grid'),{childList:true});refresh();
