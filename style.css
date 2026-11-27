@@ -88,3 +88,38 @@ html[lang=en] .mast-inner nav a{font-size:12px}
 html[lang=en] .dot-axis span{font-size:10px;overflow-wrap:anywhere}
 @media(max-width:700px){.mast-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center}.masthead nav{grid-column:1/-1;order:3;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}.story-visual{height:40dvh;max-height:40dvh;min-height:0;top:calc(var(--mast-height,110px) + 4px)}.story-visual .research-progress>div{padding:6px 0;font-size:12px}.story-visual .flow-lane{gap:5px}.story-visual .step-flow a{font-size:12px}.story-visual .compare-grid{gap:4px}.story-visual .story-panel{margin:auto}.story-visual .mini-steps{gap:6px}}
 @media(prefers-reduced-motion:reduce){.hero-dot,.hero-dot.empty,.zero-title{animation:none!important;transition:none!important}}
+
+/* Reference groups: native disclosure, no nested vertical scrolling. */
+#s10 .reference-group{border:1px solid var(--line);background:var(--wash);margin:12px 0;overflow:visible;max-height:none}
+#s10 .reference-group summary{padding:14px 18px;cursor:pointer;color:var(--ink);font-weight:700;list-style-position:inside;overflow-wrap:anywhere}
+#s10 .reference-group[open] summary{border-bottom:1px solid var(--line)}
+#s10 .reference-content{padding:4px 18px 18px;overflow:visible;height:auto;max-height:none;min-width:0;font-size:15px;line-height:1.85}
+#s10 .reference-content h3{font-size:17px;margin:18px 0 8px}
+#s10 .reference-content ol{padding-left:1.55em;margin:12px 0}
+#s10 .reference-content li{margin:0 0 12px;overflow-wrap:anywhere;word-break:normal}
+#s10 .reference-content a{overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:700px){
+ .story-visual{position:static;top:auto;overflow:visible;height:auto;max-height:none;min-height:0;z-index:auto}
+ .story-mobile>.story-visual{display:none}
+ .story-copy>.story-inline{display:block;width:100%;max-width:100%;margin:18px 0 10px;padding:12px}
+ .story-inline .story-panel{display:block;animation:none}
+ .story-inline [data-lit],.story-inline [data-lit].lit{opacity:1;outline:none;transition:none;color:inherit}
+ .story-inline [data-lit]:not(.lit) svg rect:nth-child(2){opacity:1}
+ .story-inline .story-svg{max-height:none;width:100%;height:auto}
+ .story-inline .compare-card{display:grid;grid-template-columns:1fr 24px 1.5fr;align-items:center;padding:8px;font-size:14px;gap:6px}
+ .story-inline .compare-card .diagram-arrow{width:24px}
+ .story-inline .research-progress svg{height:12px;width:100%;max-width:100%}
+ .story-inline>a[data-lit]{display:flex;align-items:center;gap:10px;color:var(--green)}
+ .story-inline>a[data-lit] svg{width:38px;height:38px}
+ .story-inline .flow-lane{display:flex;flex-wrap:wrap;gap:5px}
+ .story-inline .mini-stat{margin:4px 0;color:var(--orange)}
+ .story-inline .infographic h3,.story-inline h3{font-size:16px;margin:4px 0 12px}
+ .story-inline .viz-caption{font-size:14px;margin:12px 0 4px}
+ [data-story-step]{scroll-margin-top:0}
+ #timeline-scroll,#grid,.table-scroll{touch-action:pan-x pan-y;overscroll-behavior-x:auto;overflow-x:auto;overflow-y:hidden;max-width:100%;height:auto;max-height:none}
+ img,svg{max-width:100%}
+ /* The wide timeline remains intentionally scrollable inside its bounded container. */
+ #timeline-scroll #timeline{max-width:none}
+ #s10 .reference-content{padding:4px 12px 12px}
+ #s10 .reference-group summary{padding:12px}
+}
