@@ -57,10 +57,10 @@ const palette={'用藥權益':'#0072B2','病友／癌友權益':'#D55E00','平�
 function hero(grids,terms){
  const records=terms.filter(r=>r['類別']==='權利'),keys=Object.keys(palette),field=$('hero-dots'),legend=$('dot-legend');let i=0;
  for(const k of keys){const hits=records.filter(r=>groupTerm(r['用語'])===k),expected=grids.filter(r=>r['用語']===k).reduce((sum,r)=>sum+Number(r['出現次數']),0);if(hits.length!==expected)console.error('hero count mismatch',k);
-  hits.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='hero-dot';b.style.setProperty('--dot',palette[k]);b.style.setProperty('--delay',i++*65+'ms');b.setAttribute('aria-label',r['用語']+'：'+r['發話者']);b.addEventListener('click',()=>{$('hero-detail').hidden=false;$('hero-detail').innerHTML=record(r)});field.append(b)});
+  hits.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='hero-dot';b.style.setProperty('--dot',palette[k]);b.style.setProperty('--delay',i++*65+'ms');b.setAttribute('aria-label',r['用語']+'：'+r['發話者']);b.dataset.speaker=category(r);b.dataset.year=r['日期'].match(/\d{4}/)?.[0]||'2026';b.dataset.order=String(i-1);b.addEventListener('click',()=>{$('hero-detail').hidden=false;$('hero-detail').innerHTML=record(r)});field.append(b)});
   let key=document.createElement('span');key.className='dot-key';key.innerHTML='<i style="--dot:'+palette[k]+'"></i>'+esc(k==='平權（醫療・治療・新藥）'?'平權':k)+' '+hits.length;legend.append(key)
  }
- const b=document.createElement('button');b.type='button';b.className='hero-dot empty';b.style.setProperty('--delay',i*65+'ms');b.setAttribute('aria-label','健康權 0 次');b.addEventListener('click',()=>{$('hero-detail').hidden=false;$('hero-detail').innerHTML='<p>13 份文本中皆未出現。</p>'});field.append(b);legend.insertAdjacentHTML('beforeend','<span class="dot-key"><i class="empty"></i>健康權 0</span>');
+ const b=document.createElement('button');b.type='button';b.className='hero-dot empty';b.style.setProperty('--delay',i*65+'ms');b.setAttribute('aria-label','健康權 0 次');b.addEventListener('click',()=>{$('hero-detail').hidden=false;$('hero-detail').innerHTML='<p>13 份文本中皆未出現。</p>'});field.append(b);legend.insertAdjacentHTML('beforeend','<span class="dot-key"><i class="empty"></i>健康權 0</span>');setupHeroViews(field);
 }
 const NS='http://www.w3.org/2000/svg';
 function svgEl(tag,attrs={},text){const el=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));if(text!==undefined)el.textContent=text;return el}
@@ -86,6 +86,20 @@ function enhanceGrid(){
 }
 document.querySelectorAll('.viz-tabs').forEach(tabs=>tabs.addEventListener('click',e=>{const b=e.target.closest('button[data-panel]');if(!b)return;tabs.querySelectorAll('button').forEach(x=>{const active=x===b;x.setAttribute('aria-selected',String(active));$(x.dataset.panel).hidden=!active})}));
 const sections=[...document.querySelectorAll('main>section')],navLinks=[...document.querySelectorAll('.masthead nav a')];
-function progress(){const max=document.documentElement.scrollHeight-innerHeight;$('read-progress').style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';let active=sections[0];sections.forEach(s=>{if(s.getBoundingClientRect().top<150)active=s});navLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+active.id))}
+function progress(){const max=document.documentElement.scrollHeight-innerHeight;$('read-progress').style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';let active=sections[0];sections.forEach(s=>{if(s.getBoundingClientRect().top<150)active=s});const map={s3:'s2',s6:'s5'};navLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+(map[active.id]||active.id)))}
 window.addEventListener('scroll',progress,{passive:true});window.addEventListener('resize',progress);progress();$('back-top').onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal');observer.unobserve(e.target)}}),{threshold:.08});sections.forEach(s=>observer.observe(s))}
+function setupHeroViews(field){
+ const dots=[...field.querySelectorAll('.hero-dot')],empty=dots.pop(),axis=$('dot-axis'),tabs=[...document.querySelectorAll('.hero-views button')],speakers=['病友團體','立法委員','立法院幕僚','行政機關','總統','醫界','媒體'],years=Array.from({length:8},(_,i)=>String(2019+i));
+ function reorder(view){
+  const before=new Map([...dots,empty].map(b=>[b,b.getBoundingClientRect()]));
+  tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+  field.dataset.view=view;
+  const labels=view==='speaker'?speakers:view==='time'?years:[];
+  axis.hidden=!labels.length;axis.dataset.view=view;axis.replaceChildren(...labels.map(x=>{const s=document.createElement('span');s.textContent=x;return s}));
+  const counts={};dots.forEach(b=>{b.style.gridColumn='';b.style.gridRow='';if(view!=='term'){const key=view==='speaker'?b.dataset.speaker:b.dataset.year;const col=labels.indexOf(key);counts[key]=(counts[key]||0)+1;b.style.gridColumn=String(Math.max(0,col)+1);b.style.gridRow=String(counts[key]);}});
+  empty.style.gridColumn=view==='term'?'':String(labels.length);empty.style.gridRow=view==='term'?'':String(Math.max(1,...Object.values(counts))+1);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(const b of [...dots,empty]){const last=b.getBoundingClientRect(),first=before.get(b);b.getAnimations().forEach(a=>a.cancel());b.animate([{transform:'translate('+(first.left-last.left)+'px,'+(first.top-last.top)+'px)'},{transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.75,.25,1)'})}
+ }
+ tabs.forEach(b=>b.addEventListener('click',()=>reorder(b.dataset.view)));
+}

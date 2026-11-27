@@ -26,3 +26,25 @@ body{background:var(--paper);font-size:17px;line-height:1.85}main{max-width:1160
 /* Keep long-form editorial spacing compact on small screens. */
 @media(max-width:760px){.section-1{padding-top:15px}.hero{padding:9px 0 15px;margin-bottom:18px}.hero-deck{margin:8px 0 12px;padding-top:12px}.hero-subtitle{margin-top:6px}.hero h1{margin:10px 0 14px}.dot-field{margin:12px 0 8px}.zero-title{margin-top:8px}section{padding:22px 0}h2{margin-bottom:14px}p{margin:8px 0 12px}li{margin:4px 0}h3{margin:20px 0 8px}.infographic,.viz-panel{margin:12px 0}.flow-lane{margin:8px 0}.flow-lane span,.step-flow a{padding:5px}.step-flow svg:not(.diagram-arrow){width:34px;height:34px}.infographic h3{margin:3px 0 8px}.viz-caption{margin:8px 0 0}.section-7 figure{margin:12px 0;padding:6px}.section-7 figure img{max-height:200px}.section-7 .cards summary{padding:6px 9px}.section-7 .cards{gap:5px}.section-7 .card-title{line-height:1.45}.section-7 .badge{font-size:11px;padding:1px 5px;margin:2px 3px 2px 0}.table-scroll{margin:8px 0}th,td{padding:7px}.section-9 td{font-size:13px}.downloads a{margin:4px 0;padding:6px 10px}figcaption{padding:5px 3px 0;font-size:13px}.interactive{margin:12px 0}footer{padding:22px 0 30px}}
 @media(max-width:760px){.section-7 figure img{max-height:170px}.section-7 figure{margin:9px 0;padding:5px}section>p{margin-top:6px;margin-bottom:9px}.section-7 .badge{margin:1px 3px 1px 0}.section-7 .cards{gap:4px}.section-7 .cards summary{padding:5px 8px}.section-7 .interactive{padding:9px}.section-7 h3{margin-top:16px}.hero{margin-bottom:12px}.infographic{margin:9px 0}.viz-panel{margin:6px 0}.section-9 th,.section-9 td{padding:6px}.section-9 table{line-height:1.65}}
+
+/* V2 article navigation and data lenses */
+.report-nav{margin:18px 0 34px;padding:18px 0;border-bottom:1px solid var(--line)}
+.report-nav h2{margin:0 0 8px}.report-nav>p{margin:8px 0 15px}
+.report-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.report-card{display:block;background:var(--wash);border:1px solid var(--line);border-top:3px solid var(--blue);padding:13px 12px;color:var(--ink);text-decoration:none;min-width:0}
+.report-card:nth-child(3){border-top-color:var(--green)}.report-card:nth-child(4){border-top-color:var(--orange)}
+.report-card h3{margin:0 0 7px;font-size:20px;color:var(--blue)}.report-card p{margin:0;font-size:14px;line-height:1.7}.report-card:hover{box-shadow:0 3px 10px #1e2a361a}
+.hero-views{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}.hero-views button{border:1px solid var(--line);background:var(--wash);color:var(--ink);font-size:14px;padding:5px 10px;border-radius:3px}.hero-views button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.zero-title{letter-spacing:-.06em;word-spacing:0;display:block}.zero-title em{letter-spacing:-.03em}
+.dot-axis{display:grid;gap:5px;margin:15px 0 3px;max-width:980px;text-align:center;font-size:12px;line-height:1.35;color:var(--muted)}
+.dot-axis[data-view=speaker],.dot-field[data-view=speaker]{grid-template-columns:repeat(7,minmax(0,1fr))}
+.dot-axis[data-view=time],.dot-field[data-view=time]{grid-template-columns:repeat(8,minmax(0,1fr))}
+.dot-axis[data-view=time]{border-bottom:1px solid var(--line);padding-bottom:6px}
+.dot-field:is([data-view=speaker],[data-view=time]){grid-auto-rows:36px;gap:5px;margin:7px 0 12px;justify-items:center;align-items:center}
+.dot-field:is([data-view=speaker],[data-view=time]) .hero-dot{width:30px;max-width:100%;height:auto;aspect-ratio:1;animation:none}
+.dot-field .hero-dot{will-change:transform}
+.section-1>h2,.section-1>h3{max-width:850px;margin-left:auto;margin-right:auto}
+.section-1>h3{color:var(--green)}.skill-downloads{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.skill-downloads a{display:inline-block;border:1px solid var(--line);padding:4px 8px;background:var(--wash)}
+.takeaway{font-family:inherit;font-size:17px}
+@media(max-width:760px){.report-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.report-card{padding:10px 8px}.report-card h3{font-size:17px}.report-card p{font-size:13px;line-height:1.6}.dot-axis{font-size:10px;gap:2px}.dot-field:is([data-view=speaker],[data-view=time]){grid-auto-rows:29px;gap:3px}.dot-field:is([data-view=speaker],[data-view=time]) .hero-dot{width:25px}.zero-title{font-size:34px}.byline{font-size:12px}.hero-views button{font-size:13px;padding:4px 8px}}
+@media(prefers-reduced-motion:reduce){.hero-dot{will-change:auto}}
