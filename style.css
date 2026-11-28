@@ -884,31 +884,42 @@ html:not([data-theme=dark]) .grid-table .zero{background:#E1E3E4}
 @keyframes editorial-dot-grow{from{transform:scale(.38)}to{transform:scale(1)}}
 @keyframes editorial-cell-in{from{opacity:.25}to{opacity:1}}
 
-/* Chapter doorways — a brief editorial interlude between the report's major
-   topics. A quiet plane and split rule distinguish these from ordinary headings. */
+/* Art-directed chapter passages. The serif title, interrupted trajectories and
+   open paper surface make the transition part of the editorial composition. */
 main>section.chapter-gated{padding-top:0}
 .chapter-gate{
- display:grid;grid-template-columns:minmax(0,.78fr) minmax(42px,1.7fr) minmax(0,1.15fr);align-items:center;
- gap:clamp(12px,2.4vw,36px);min-height:82px;margin:0 0 clamp(23px,3vw,36px);padding:15px clamp(16px,3vw,40px);
- background:color-mix(in srgb,var(--paper) 92%,var(--ink) 8%);border-bottom:1px solid var(--line);
+ display:grid;grid-template-columns:minmax(70px,.68fr) minmax(0,1.65fr) minmax(0,1.45fr);
+ align-items:center;gap:clamp(12px,2.8vw,36px);min-height:clamp(120px,12.9vw,164px);
+ margin:0 0 clamp(26px,3vw,37px);padding:20px 0 22px;
+ border-bottom:1px solid var(--editorial-rule);background:transparent;
 }
-.gate-from{color:var(--muted);font-size:clamp(12px,1.25vw,15px);font-weight:500;line-height:1.45;opacity:.72;min-width:0;overflow-wrap:normal}
-.gate-to{justify-self:end;text-align:right;min-width:0;color:var(--ink);font:600 clamp(21px,2.45vw,32px)/1.28 var(--serif);overflow-wrap:normal}
-.gate-track{display:grid;grid-template-columns:2fr 3fr;gap:10px;align-items:center;height:18px;min-width:0}
-.gate-trace{display:block;width:100%;height:1px;transform-origin:left center}
-.gate-trace-from{background:var(--editorial-rule);opacity:.65}
-.gate-trace-to{height:2px;background:var(--text-blue);opacity:.8}
-html[lang=en] .gate-to{font-size:clamp(19px,2.1vw,28px)}
+.gate-from{align-self:start;margin-top:12px;padding-inline-start:12px;border-inline-start:1px solid var(--editorial-rule);color:var(--muted);font:500 clamp(13px,1.25vw,16px)/1.5 var(--serif);opacity:.72;min-width:0;overflow-wrap:normal}
+.gate-art{width:100%;height:auto;max-height:124px;overflow:visible;align-self:center;display:block}
+.gate-art path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.gate-echo{stroke:var(--editorial-rule);stroke-width:.88;opacity:.57}
+.gate-curve-from{stroke:var(--blue);stroke-width:1.45;opacity:.95}
+.gate-curve-to{stroke:var(--legitimation-orange);stroke-width:1.7;opacity:.95}
+#s7 .gate-curve-to{stroke:var(--green)}
+.gate-to-window{display:block;justify-self:end;max-width:100%;width:100%;overflow:hidden;text-align:right;padding:4px 0 7px}
+.gate-to{display:block;min-width:0;color:var(--ink);font:600 clamp(30px,4.4vw,60px)/1.12 var(--serif);letter-spacing:-.045em;overflow-wrap:normal;text-wrap:balance}
+html[lang=en] .gate-to{font-size:clamp(26px,3.6vw,48px);letter-spacing:-.025em}
+@media(max-width:900px) and (min-width:701px){
+ .chapter-gate{grid-template-columns:minmax(62px,.75fr) minmax(0,1.25fr) minmax(0,1.4fr);gap:18px}
+ .gate-to{font-size:clamp(31px,4.6vw,43px)}
+ html[lang=en] .gate-to{font-size:clamp(24px,3.6vw,34px)}
+}
 @media(max-width:700px){
- .chapter-gate{grid-template-columns:minmax(0,.9fr) minmax(24px,.8fr) minmax(0,1.4fr);min-height:72px;gap:10px;padding:13px 14px;margin-bottom:24px}
- .gate-track{gap:6px}
- .gate-from{font-size:12px}
- .gate-to{font-size:20px}
- html[lang=en] .gate-to{font-size:17px}
+ .chapter-gate{grid-template-columns:minmax(0,.65fr) minmax(0,1fr);grid-template-rows:auto auto;min-height:112px;gap:2px 17px;padding:14px 0 17px;margin-bottom:25px}
+ .gate-from{grid-column:1;grid-row:1;font-size:13px;margin-top:5px;padding-inline-start:9px}
+ .gate-art{grid-column:2;grid-row:1;width:100%;max-height:clamp(54px,11vw,73px);justify-self:end}
+ .gate-to-window{grid-column:1/-1;grid-row:2;padding:3px 0 4px}
+ .gate-to{font-size:clamp(30px,6.3vw,40px)}
+ html[lang=en] .gate-to{font-size:clamp(23px,5.5vw,33px)}
 }
 @media screen and (prefers-reduced-motion:no-preference){
- .gate-from{opacity:var(--gate-old-opacity,.5);transition:opacity 260ms ease-out}
- .gate-to{opacity:var(--gate-new-opacity,1);transform:translateY(var(--gate-lift,0px));transition:opacity 340ms ease-out,transform 340ms cubic-bezier(.22,.67,.36,1)}
- .gate-trace-from{transform:scaleX(var(--gate-old-line,.64));transition:transform 340ms cubic-bezier(.22,.67,.36,1)}
- .gate-trace-to{transform:scaleX(var(--gate-new-line,1));transition:transform 420ms cubic-bezier(.22,.67,.36,1)}
+ .gate-from{opacity:var(--gate-old-opacity,.58);transform:translateY(var(--gate-old-shift,-13px));transition:opacity 280ms ease-out,transform 380ms cubic-bezier(.22,.67,.36,1)}
+ .gate-to{opacity:var(--gate-new-opacity,1);transform:translateY(var(--gate-reveal,0%));transition:opacity 360ms ease-out,transform 460ms cubic-bezier(.22,.67,.36,1)}
+ .gate-curve-from{stroke-dasharray:1 1;stroke-dashoffset:var(--gate-old-dash,-.18);transition:stroke-dashoffset 420ms cubic-bezier(.22,.67,.36,1)}
+ .gate-curve-to{stroke-dasharray:1 1;stroke-dashoffset:var(--gate-new-dash,0);transition:stroke-dashoffset 520ms cubic-bezier(.22,.67,.36,1)}
+ .gate-echo{opacity:var(--gate-echo-alpha,.63);transition:opacity 380ms ease-out}
 }

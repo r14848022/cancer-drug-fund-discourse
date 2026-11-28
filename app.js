@@ -113,11 +113,13 @@ function renderReadingRhythm(){
  for(const gate of chapterGates){
   const top=gate.getBoundingClientRect().top;
   const q=Math.max(0,Math.min(1,(height*.95-top)/(height*.55)));
-  gate.style.setProperty('--gate-old-opacity',(.85-.35*q).toFixed(3));
-  gate.style.setProperty('--gate-old-line',(1-.36*q).toFixed(3));
-  gate.style.setProperty('--gate-new-line',(.06+.94*q).toFixed(3));
-  gate.style.setProperty('--gate-new-opacity',(.35+.65*q).toFixed(3));
-  gate.style.setProperty('--gate-lift',((1-q)*12).toFixed(1)+'px');
+  gate.style.setProperty('--gate-old-opacity',(.90-.32*q).toFixed(3));
+  gate.style.setProperty('--gate-old-shift',(-13*q).toFixed(1)+'px');
+  gate.style.setProperty('--gate-old-dash',(-.18*q).toFixed(3));
+  gate.style.setProperty('--gate-new-dash',(.94*(1-q)).toFixed(3));
+  gate.style.setProperty('--gate-new-opacity',(.20+.80*q).toFixed(3));
+  gate.style.setProperty('--gate-reveal',((1-q)*96).toFixed(1)+'%');
+  gate.style.setProperty('--gate-echo-alpha',(.28+.35*q).toFixed(3));
  }
  // The heading itself does not move the marker used to compute progress.
  for(const label of chapterLabels){
