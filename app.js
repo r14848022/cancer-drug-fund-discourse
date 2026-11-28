@@ -112,8 +112,9 @@ function renderReadingRhythm(){
   const top=label.getBoundingClientRect().top;
   const p=Math.max(0,Math.min(1,(height*.94-top)/(height*.37)));
   label.style.setProperty('--chapter-rule',String(.08+.92*p));
-  label.style.setProperty('--chapter-lift',((1-p)*25).toFixed(1)+'px');
-  label.style.setProperty('--chapter-alpha',(.38+.62*p).toFixed(3));
+  const heading=label.nextElementSibling;
+  heading.style.setProperty('--chapter-lift',((1-p)*25).toFixed(1)+'px');
+  heading.style.setProperty('--chapter-alpha',(.38+.62*p).toFixed(3));
  }
  // Each exhibit uses the group's stable position. Individual rows follow a
  // small stagger in the same scroll interval, so the animation can be read
