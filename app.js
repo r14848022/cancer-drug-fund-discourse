@@ -97,7 +97,7 @@ window.addEventListener('scroll',progress,{passive:true});window.addEventListene
 // Body copy, layout and coordinates of data marks are left untouched.
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const chapterLabels=[];
-const chapterGates=[...document.querySelectorAll('.chapter-gate')];
+const chapterGates=[...document.querySelectorAll('.chapter-gate')].map(gate=>({gate,start:gate.dataset.gateStart.split(',').map(Number),end:gate.dataset.gateEnd.split(',').map(Number)}));
 const motionFeatures=new Map();
 sections.forEach(section=>{
  const label=section.querySelector('.eyebrow:not(.hero-kicker)');
@@ -110,16 +110,22 @@ function renderReadingRhythm(){
  const height=window.innerHeight;
  // A compact chapter interlude opens toward the next topic as it is crossed.
  // Movement follows the reader's position rather than an arbitrary timer.
- for(const gate of chapterGates){
+ for(const {gate,start,end} of chapterGates){
   const top=gate.getBoundingClientRect().top;
   const q=Math.max(0,Math.min(1,(height*.95-top)/(height*.55)));
   gate.style.setProperty('--gate-old-opacity',(.90-.32*q).toFixed(3));
   gate.style.setProperty('--gate-old-shift',(-13*q).toFixed(1)+'px');
-  gate.style.setProperty('--gate-old-dash',(-.18*q).toFixed(3));
-  gate.style.setProperty('--gate-new-dash',(.94*(1-q)).toFixed(3));
+  // Cumulatively reconstruct the same A1.5 curves used in the introduction.
+  // These fractions control how a line is drawn; they are not research metrics.
+  const [law,rights,wash,center]=start.map((v,i)=>v+(end[i]-v)*q);
+  gate.style.setProperty('--gate-law-dash',(1-law).toFixed(3));
+  gate.style.setProperty('--gate-rights-dash',(1-rights).toFixed(3));
+  gate.style.setProperty('--gate-law-alpha',Math.min(1,law*12).toFixed(3));
+  gate.style.setProperty('--gate-rights-alpha',Math.min(1,rights*12).toFixed(3));
+  gate.style.setProperty('--gate-wash-alpha',wash.toFixed(3));
+  gate.style.setProperty('--gate-center-alpha',center.toFixed(3));
   gate.style.setProperty('--gate-new-opacity',(.20+.80*q).toFixed(3));
   gate.style.setProperty('--gate-reveal',((1-q)*96).toFixed(1)+'%');
-  gate.style.setProperty('--gate-echo-alpha',(.28+.35*q).toFixed(3));
  }
  // The heading itself does not move the marker used to compute progress.
  for(const label of chapterLabels){
