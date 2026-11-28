@@ -92,31 +92,93 @@ document.querySelectorAll('.viz-tabs').forEach(tabs=>tabs.addEventListener('clic
 const sections=[...document.querySelectorAll('main>section')],navLinks=[...document.querySelectorAll('.masthead nav a')];
 function progress(){const max=document.documentElement.scrollHeight-innerHeight;$('read-progress').style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';let active=sections[0];sections.forEach(s=>{if(s.getBoundingClientRect().top<150)active=s});const map={s3:'s2',s6:'s5'};navLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+(map[active.id]||active.id)))}
 window.addEventListener('scroll',progress,{passive:true});window.addEventListener('resize',progress);progress();$('back-top').onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-// Discreet, once-only cues at the art, chapter openings, and the two research exhibits.
-// No text or chart is concealed while waiting for the observer or JavaScript.
+// Scroll choreography: titles respond to the actual reading position, while
+// selected editorial exhibits and data marks unfold when they enter the view.
+// Body copy, layout and coordinates of data marks are left untouched.
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const chapterLabels=[];
+const motionFeatures=new Map();
+sections.forEach(section=>{
+ const label=section.querySelector('.eyebrow:not(.hero-kicker)');
+ if(label?.nextElementSibling?.tagName==='H2'){label.classList.add('scroll-chapter');chapterLabels.push(label)}
+});
+let chapterFrame=0;
+function renderReadingRhythm(){
+ chapterFrame=0;
+ if(reducedMotion.matches)return;
+ const height=window.innerHeight;
+ // The heading itself does not move the marker used to compute progress.
+ for(const label of chapterLabels){
+  const top=label.getBoundingClientRect().top;
+  const p=Math.max(0,Math.min(1,(height*.94-top)/(height*.37)));
+  label.style.setProperty('--chapter-rule',String(.08+.92*p));
+  label.style.setProperty('--chapter-lift',((1-p)*25).toFixed(1)+'px');
+  label.style.setProperty('--chapter-alpha',(.38+.62*p).toFixed(3));
+ }
+ // Each exhibit uses the group's stable position. Individual rows follow a
+ // small stagger in the same scroll interval, so the animation can be read
+ // at the visitor's own pace and reversed naturally.
+ for(const [group,items] of motionFeatures){
+  const top=group.getBoundingClientRect().top;
+  const p=Math.max(0,Math.min(1,(height*.96-top)/(height*.48)));
+  const spread=.14*(items.length-1);
+  items.forEach((item,i)=>{
+   const q=Math.max(0,Math.min(1,p*(1+spread)-i*.14));
+   item.style.setProperty('--exhibit-alpha',(.22+.78*q).toFixed(3));
+   item.style.setProperty('--exhibit-lift',((1-q)*32).toFixed(1)+'px');
+   item.style.setProperty('--exhibit-rule',String(.08+.92*q));
+  });
+ }
+}
+function queueReadingRhythm(){if(!chapterFrame)chapterFrame=requestAnimationFrame(renderReadingRhythm)}
+window.addEventListener('scroll',queueReadingRhythm,{passive:true});
+window.addEventListener('resize',queueReadingRhythm);
+function resetMotion(el){
+ el.classList.remove('motion-art-in','motion-feature-in','motion-data-in');
+ el.querySelectorAll('.motion-point-in,.motion-item-in').forEach(item=>item.classList.remove('motion-point-in','motion-item-in'));
+}
+function replayMotion(el){
+ if(reducedMotion.matches)return;
+ const kind=el.dataset.motionKind;
+ if(kind==='art')el.classList.add('motion-art-in');
+ else if(kind==='timeline'){
+  el.querySelectorAll('.event-dot').forEach((dot,i)=>{dot.style.setProperty('--motion-delay',Math.min(i,22)*31+'ms');dot.classList.add('motion-point-in')});
+  el.classList.add('motion-data-in');
+ }else if(kind==='grid'){
+  el.querySelectorAll('tbody tr').forEach((row,i)=>row.querySelectorAll('td.level1,td.level2,td.level3').forEach(cell=>{cell.style.setProperty('--motion-delay',i*115+'ms');cell.classList.add('motion-point-in')}));
+  el.classList.add('motion-data-in');
+ }
+}
+// Exit completely before rearming, so a small scroll or an interaction will
+// not restart a running animation; returning to a previous exhibit will.
+const visibleMotion=new WeakSet();
 const motionObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{
  for(const entry of entries){
-  if(!entry.isIntersecting)continue;
   const el=entry.target;
-  motionObserver.unobserve(el);
-  if(reducedMotion.matches)continue;
-  const kind=el.dataset.motionKind;
-  if(kind==='art')el.classList.add('motion-art-in');
-  else if(kind==='chapter')el.classList.add('motion-chapter-in');
-  else if(kind==='timeline'){
-   el.querySelectorAll('.event-dot').forEach((dot,i)=>{dot.style.setProperty('--motion-delay',Math.min(i,22)*13+'ms');dot.classList.add('motion-point-in')});
-   el.classList.add('motion-data-in');
-  }else if(kind==='grid'){
-   el.querySelectorAll('tbody tr').forEach((row,i)=>row.querySelectorAll('td.level1,td.level2,td.level3').forEach(cell=>{cell.style.setProperty('--motion-delay',i*45+'ms');cell.classList.add('motion-point-in')}));
-   el.classList.add('motion-data-in');
+  if(entry.isIntersecting&&entry.intersectionRatio>=.12){
+   if(!visibleMotion.has(el)){visibleMotion.add(el);replayMotion(el)}
+  }else if(!entry.isIntersecting&&visibleMotion.has(el)){
+   visibleMotion.delete(el);resetMotion(el);
   }
  }
-},{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
-function observeScrollCue(el,kind){if(!el||!motionObserver||reducedMotion.matches)return;el.dataset.motionKind=kind;motionObserver.observe(el)}
+},{threshold:[0,.12],rootMargin:'0px 0px -9% 0px'}):null;
+function observeScrollCue(el,kind){if(!el||!motionObserver)return;el.dataset.motionKind=kind;motionObserver.observe(el)}
 observeScrollCue(document.querySelector('.legitimation-study'),'art');
-sections.forEach(section=>{const label=section.querySelector('.eyebrow:not(.hero-kicker)');if(label?.nextElementSibling?.tagName==='H2')observeScrollCue(label,'chapter')});
-function observeResearchCharts(){observeScrollCue($('timeline-scroll'),'timeline');observeScrollCue($('grid'),'grid')}
+for(const [selector,itemSelector] of [
+ ['.objectives-display','.objective-row'],['.research-observations','.evidence-observation'],
+ ['.research-links','.study-link'],['.typographic-steps',':scope > div'],
+ ['.funding-figure','.route-path'],['.argument-figure','tbody tr'],['.scope-figure','.scope-row']
+]){
+ const group=document.querySelector(selector);if(!group)continue;
+ const items=[...group.querySelectorAll(itemSelector)];if(!items.length)continue;
+ group.classList.add('scroll-exhibit');group.dataset.motionKind='feature';items.forEach(item=>item.classList.add('scroll-exhibit-item'));motionFeatures.set(group,items);
+}
+renderReadingRhythm();
+function observeResearchCharts(){observeScrollCue($('timeline-scroll'),'timeline');observeScrollCue($('grid'),'grid');queueReadingRhythm()}
+reducedMotion.addEventListener('change',()=>{
+ if(reducedMotion.matches)document.querySelectorAll('[data-motion-kind]').forEach(resetMotion);
+ else queueReadingRhythm();
+});
 function setupHeroViews(field){
  const dots=[...field.querySelectorAll('.hero-dot')],empty=dots.pop(),axis=$('dot-axis'),tabs=[...document.querySelectorAll('.hero-views button')],speakers=['病友團體','立法委員','立法院幕僚','行政機關','總統','醫界','媒體'],years=Array.from({length:8},(_,i)=>String(2019+i));
  function reorder(view){
