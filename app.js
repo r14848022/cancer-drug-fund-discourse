@@ -97,6 +97,7 @@ window.addEventListener('scroll',progress,{passive:true});window.addEventListene
 // Body copy, layout and coordinates of data marks are left untouched.
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const chapterLabels=[];
+const chapterGates=[...document.querySelectorAll('.chapter-gate')];
 const motionFeatures=new Map();
 sections.forEach(section=>{
  const label=section.querySelector('.eyebrow:not(.hero-kicker)');
@@ -107,6 +108,17 @@ function renderReadingRhythm(){
  chapterFrame=0;
  if(reducedMotion.matches)return;
  const height=window.innerHeight;
+ // A compact chapter interlude opens toward the next topic as it is crossed.
+ // Movement follows the reader's position rather than an arbitrary timer.
+ for(const gate of chapterGates){
+  const top=gate.getBoundingClientRect().top;
+  const q=Math.max(0,Math.min(1,(height*.95-top)/(height*.55)));
+  gate.style.setProperty('--gate-old-opacity',(.85-.35*q).toFixed(3));
+  gate.style.setProperty('--gate-old-line',(1-.36*q).toFixed(3));
+  gate.style.setProperty('--gate-new-line',(.06+.94*q).toFixed(3));
+  gate.style.setProperty('--gate-new-opacity',(.35+.65*q).toFixed(3));
+  gate.style.setProperty('--gate-lift',((1-q)*12).toFixed(1)+'px');
+ }
  // The heading itself does not move the marker used to compute progress.
  for(const label of chapterLabels){
   const top=label.getBoundingClientRect().top;
