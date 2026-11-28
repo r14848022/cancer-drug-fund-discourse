@@ -48,7 +48,7 @@ const tip=$('gloss-tip');let pinned=null;
 function show(b){tip.textContent=definitions[tr(b.dataset.term)]||definitions[b.dataset.term];tip.hidden=false;const r=b.getBoundingClientRect();tip.style.left=Math.max(12,Math.min(r.left,innerWidth-tip.offsetWidth-12))+'px';tip.style.top=(r.bottom+tip.offsetHeight+10>innerHeight?Math.max(8,r.top-tip.offsetHeight-8):r.bottom+8)+'px'}
 document.querySelectorAll('.gloss').forEach(b=>{b.addEventListener('mouseenter',()=>show(b));b.addEventListener('mouseleave',()=>{if(!pinned)tip.hidden=true});b.addEventListener('focus',()=>show(b));b.addEventListener('blur',()=>{if(!pinned)tip.hidden=true});b.addEventListener('click',()=>{if(pinned===b){pinned=null;tip.hidden=true}else{pinned=b;show(b)}})});
 document.addEventListener('click',e=>{if(!e.target.closest('.gloss')&&!e.target.closest('#gloss-tip')){pinned=null;tip.hidden=true}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){pinned=null;tip.hidden=true}});window.addEventListener('scroll',()=>{pinned=null;tip.hidden=true},{passive:true});
-Promise.all([data('timeline_events.csv'),data('rights_terms_grid.csv'),data('terms.csv')]).then(([e,g,t])=>{events(e);grid(g,t);cards(t);hero(g,t);timeline(e);enhanceGrid()}).catch(e=>{console.error(e);['event-list','grid','cards'].forEach(id=>$(id).textContent='資料讀取失敗，請確認以本機 HTTP Server 開啟。')});
+Promise.all([data('timeline_events.csv'),data('rights_terms_grid.csv'),data('terms.csv')]).then(([e,g,t])=>{events(e);grid(g,t);cards(t);hero(g,t);timeline(e);enhanceGrid();observeResearchCharts()}).catch(e=>{console.error(e);['event-list','grid','cards'].forEach(id=>$(id).textContent='資料讀取失敗，請確認以本機 HTTP Server 開啟。')});
 
 // Accessible full-screen viewer; click image/backdrop or Esc to close.
 const viewer=$('image-viewer'), viewerImg=viewer.querySelector('img');
@@ -92,7 +92,31 @@ document.querySelectorAll('.viz-tabs').forEach(tabs=>tabs.addEventListener('clic
 const sections=[...document.querySelectorAll('main>section')],navLinks=[...document.querySelectorAll('.masthead nav a')];
 function progress(){const max=document.documentElement.scrollHeight-innerHeight;$('read-progress').style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';let active=sections[0];sections.forEach(s=>{if(s.getBoundingClientRect().top<150)active=s});const map={s3:'s2',s6:'s5'};navLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+(map[active.id]||active.id)))}
 window.addEventListener('scroll',progress,{passive:true});window.addEventListener('resize',progress);progress();$('back-top').onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal');observer.unobserve(e.target)}}),{threshold:.08});sections.forEach(s=>observer.observe(s))}
+// Discreet, once-only cues at the art, chapter openings, and the two research exhibits.
+// No text or chart is concealed while waiting for the observer or JavaScript.
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const motionObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+ for(const entry of entries){
+  if(!entry.isIntersecting)continue;
+  const el=entry.target;
+  motionObserver.unobserve(el);
+  if(reducedMotion.matches)continue;
+  const kind=el.dataset.motionKind;
+  if(kind==='art')el.classList.add('motion-art-in');
+  else if(kind==='chapter')el.classList.add('motion-chapter-in');
+  else if(kind==='timeline'){
+   el.querySelectorAll('.event-dot').forEach((dot,i)=>{dot.style.setProperty('--motion-delay',Math.min(i,22)*13+'ms');dot.classList.add('motion-point-in')});
+   el.classList.add('motion-data-in');
+  }else if(kind==='grid'){
+   el.querySelectorAll('tbody tr').forEach((row,i)=>row.querySelectorAll('td.level1,td.level2,td.level3').forEach(cell=>{cell.style.setProperty('--motion-delay',i*45+'ms');cell.classList.add('motion-point-in')}));
+   el.classList.add('motion-data-in');
+  }
+ }
+},{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
+function observeScrollCue(el,kind){if(!el||!motionObserver||reducedMotion.matches)return;el.dataset.motionKind=kind;motionObserver.observe(el)}
+observeScrollCue(document.querySelector('.legitimation-study'),'art');
+sections.forEach(section=>{const label=section.querySelector('.eyebrow:not(.hero-kicker)');if(label?.nextElementSibling?.tagName==='H2')observeScrollCue(label,'chapter')});
+function observeResearchCharts(){observeScrollCue($('timeline-scroll'),'timeline');observeScrollCue($('grid'),'grid')}
 function setupHeroViews(field){
  const dots=[...field.querySelectorAll('.hero-dot')],empty=dots.pop(),axis=$('dot-axis'),tabs=[...document.querySelectorAll('.hero-views button')],speakers=['病友團體','立法委員','立法院幕僚','行政機關','總統','醫界','媒體'],years=Array.from({length:8},(_,i)=>String(2019+i));
  function reorder(view){

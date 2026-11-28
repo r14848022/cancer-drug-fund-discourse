@@ -855,3 +855,24 @@ html:not([data-theme=dark]) .grid-table .zero{background:#E1E3E4}
  .hero-margin{justify-content:flex-start;gap:30px}
  .hero-evidence{margin-top:4px}
 }
+
+/* Quiet editorial motion. One entrance per selected object, never whole paragraphs. */
+@media (prefers-reduced-motion: no-preference){
+ .legitimation-study.motion-art-in .legitimation-law{animation:legitimation-trace 820ms cubic-bezier(.22,.67,.36,1) backwards}
+ .legitimation-study.motion-art-in .legitimation-rights{animation:legitimation-trace 820ms cubic-bezier(.22,.67,.36,1) 90ms backwards}
+ .legitimation-study.motion-art-in .legitimation-intersection{animation:legitimation-wash-in 420ms ease-out 380ms both}
+ .legitimation-study.motion-art-in .legitimation-leaders{animation:legitimation-leader-in 350ms ease-out 370ms both}
+ .legitimation-study.motion-art-in .legitimation-center,.legitimation-study.motion-art-in .legitimation-labels{animation:editorial-ink-in 430ms ease-out 320ms both}
+ .eyebrow.motion-chapter-in{animation:editorial-ink-in 320ms ease-out both}
+ .eyebrow.motion-chapter-in+h2{animation:editorial-heading-in 440ms cubic-bezier(.22,.67,.36,1) 45ms both}
+ .eyebrow.motion-chapter-in::after{content:"";display:inline-block;width:34px;height:1px;margin-inline-start:11px;background:currentColor;vertical-align:middle;opacity:.37;transform-origin:left center;animation:editorial-rule-in 470ms cubic-bezier(.22,.67,.36,1) both}
+ #timeline-scroll .event-dot.motion-point-in{animation:editorial-data-in 270ms ease-out var(--motion-delay,0ms) backwards}
+ #grid td.motion-point-in{animation:editorial-data-in 300ms ease-out var(--motion-delay,0ms) backwards}
+}
+@keyframes legitimation-trace{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
+@keyframes legitimation-wash-in{from{opacity:0}to{opacity:1}}
+@keyframes legitimation-leader-in{from{opacity:.18}to{opacity:.57}}
+@keyframes editorial-ink-in{from{opacity:.78}to{opacity:1}}
+@keyframes editorial-heading-in{from{opacity:.83;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@keyframes editorial-rule-in{from{transform:scaleX(0);opacity:.12}to{transform:scaleX(1);opacity:.37}}
+@keyframes editorial-data-in{from{opacity:.62}to{opacity:1}}
