@@ -90,7 +90,8 @@ function enhanceGrid(){
 }
 document.querySelectorAll('.viz-tabs').forEach(tabs=>tabs.addEventListener('click',e=>{const b=e.target.closest('button[data-panel]');if(!b)return;tabs.querySelectorAll('button').forEach(x=>{const active=x===b;x.setAttribute('aria-selected',String(active));$(x.dataset.panel).hidden=!active})}));
 const sections=[...document.querySelectorAll('main>section')],navLinks=[...document.querySelectorAll('.masthead nav a')];
-function progress(){const max=document.documentElement.scrollHeight-innerHeight;$('read-progress').style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';let active=sections[0];sections.forEach(s=>{if(s.getBoundingClientRect().top<150)active=s});const map={s3:'s2',s6:'s5'};navLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+(map[active.id]||active.id)))}
+let lastNavActive=null;
+function progress(){const max=document.documentElement.scrollHeight-innerHeight;$('read-progress').style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';let active=sections[0];const threshold=(document.querySelector('.masthead')?.getBoundingClientRect().bottom||80)+25;sections.forEach(s=>{if(s.getBoundingClientRect().top<threshold)active=s});const map={s3:'s2',s6:'s5'},activeHash='#'+(map[active.id]||active.id),index=navLinks.findIndex(a=>a.hash===activeHash);navLinks.forEach((a,i)=>{a.classList.toggle('active',i===index);a.classList.toggle('nav-past',i<index);a.classList.toggle('nav-next',i===index+1);if(i===index)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});if(index!==lastNavActive&&index>=0){lastNavActive=index;const a=navLinks[index],nav=a.parentElement;const r=a.getBoundingClientRect(),nr=nav.getBoundingClientRect();if(r.left<nr.left||r.right>nr.right)nav.scrollTo({left:a.offsetLeft-nav.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:'auto'})}}
 window.addEventListener('scroll',progress,{passive:true});window.addEventListener('resize',progress);progress();$('back-top').onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 // Scroll choreography: titles respond to the actual reading position, while
 // selected editorial exhibits and data marks unfold when they enter the view.
@@ -108,6 +109,9 @@ function renderReadingRhythm(){
  chapterFrame=0;
  if(reducedMotion.matches)return;
  const height=window.innerHeight;
+ const inquiry=document.querySelector('.research-inquiry-transition');
+ if(inquiry&&inquiry.getClientRects().length){const top=inquiry.getBoundingClientRect().top;const q=Math.max(0,Math.min(1,(height*.96-top)/(height*.48)));inquiry.style.setProperty('--inquiry-dash',String(1-q));inquiry.style.setProperty('--inquiry-label',String(Math.max(0,(q-.25)/.75)));}
+
  // A compact chapter interlude opens toward the next topic as it is crossed.
  // Movement follows the reader's position rather than an arbitrary timer.
  for(const {gate,start,end} of chapterGates){
@@ -154,6 +158,7 @@ function renderReadingRhythm(){
 function queueReadingRhythm(){if(!chapterFrame)chapterFrame=requestAnimationFrame(renderReadingRhythm)}
 window.addEventListener('scroll',queueReadingRhythm,{passive:true});
 window.addEventListener('resize',queueReadingRhythm);
+document.querySelector('.intro-summary')?.addEventListener('toggle',()=>{progress();queueReadingRhythm()});
 function resetMotion(el){
  el.classList.remove('motion-art-in','motion-feature-in','motion-data-in');
  el.querySelectorAll('.motion-point-in,.motion-item-in').forEach(item=>item.classList.remove('motion-point-in','motion-item-in'));
