@@ -1200,27 +1200,34 @@ html[lang=en] .mast-inner nav a{font-size:13px;padding-inline:8px}
 /* Single-line labels: size each box by its actual text rather than wrapping.
    On narrow screens the diagram, not the page, scrolls horizontally. */
 .scope-map{max-width:1000px}
-html[lang="en"] .scope-map{max-width:1100px}
+html[lang="en"] .scope-map{max-width:1150px}
 .scope-map .scope-scroll{max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:4px 7px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior-inline:contain}
-.scope-map .scope-map-flow{display:grid;grid-template-columns:max-content 26px max-content 26px max-content 30px max-content;width:max-content;max-width:none;margin:6px auto 8px;align-items:center}
-.scope-map .scope-node{width:auto;min-width:max-content;padding:10px 15px;white-space:nowrap;overflow-wrap:normal}
-.scope-map .scope-node strong{font-size:14px;white-space:nowrap;text-wrap:nowrap;line-height:1.4}
+.scope-map .scope-map-flow{display:grid;grid-template-columns:max-content 30px max-content 30px max-content 36px max-content;width:max-content;max-width:none;margin:6px auto 8px;align-items:center}
+.scope-map .scope-node{width:auto;min-width:max-content;padding:12px 18px;white-space:nowrap;overflow-wrap:normal}
+.scope-map .scope-node strong{font-size:17px;white-space:nowrap;text-wrap:nowrap;line-height:1.4}
 .scope-map .scope-selected{position:relative}
-.scope-map .scope-selected .scope-counts{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;font-size:11px;line-height:1.4}
+.scope-map .scope-selected .scope-counts{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;font-size:13px;line-height:1.4}
 .scope-map .scope-counts>span:not(.scope-count-sep),.scope-map .scope-count-sep{display:inline}
-.scope-map .scope-arrow{font-size:18px}
-.scope-map .scope-tools>div{padding:7px 0 7px 10px;white-space:nowrap}
-.scope-map .scope-tools>div>b{font-size:14px}
-.scope-map .scope-tools>div>span{font-size:11px}
+.scope-map .scope-arrow{font-size:21px}
+.scope-map .scope-tools>div{padding:8px 0 8px 12px;white-space:nowrap}
+.scope-map .scope-tools>div>b{font-size:17px}
+.scope-map .scope-tools>div>span{font-size:13px}
 .scope-map .scope-pan-hint{display:none;text-align:right;color:var(--muted);font-size:11px;line-height:1.4;padding-top:2px}
 @media(max-width:760px){
  .scope-map .scope-pan-hint{display:block}
  .scope-map .scope-map-flow{grid-template-columns:max-content 20px max-content 20px max-content 25px max-content}
  .scope-map .scope-node{padding:8px 10px}
- .scope-map .scope-node strong{font-size:13px}
+ .scope-map .scope-node strong{font-size:14px}
  .scope-map .scope-arrow{font-size:15px}
  .scope-map .scope-tools>div{padding:6px 0 6px 8px}
- .scope-map .scope-tools>div>b{font-size:13px}
+ .scope-map .scope-tools>div>b{font-size:14px}
  .scope-map .scope-tools>div>span{font-size:11px}
+ .scope-map .scope-selected .scope-counts{font-size:11px}
 }
-@media(max-width:1120px){html[lang="en"] .scope-map .scope-pan-hint{display:block}}
+@media(max-width:900px){.scope-map .scope-pan-hint{display:block}}
+@media(max-width:1240px){html[lang="en"] .scope-map .scope-pan-hint{display:block}}
+@media(min-width:761px){
+ html[lang="en"] .scope-map .scope-node{padding:11px 15px}
+ html[lang="en"] .scope-map .scope-node strong,html[lang="en"] .scope-map .scope-tools>div>b{font-size:15px}
+ html[lang="en"] .scope-map .scope-tools>div>span,html[lang="en"] .scope-map .scope-selected .scope-counts{font-size:12px}
+}
