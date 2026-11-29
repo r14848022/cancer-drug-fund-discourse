@@ -1031,7 +1031,29 @@ html[lang=en] .mast-inner nav a{font-size:13px;padding-inline:8px}
 .scope-tools>div{border-top:2px solid var(--blue);padding:8px 3px;display:flex;flex-direction:column;gap:4px}
 .scope-tools>div>b{font-size:17px;color:var(--text-blue)}
 .scope-tools>div>span{font-size:13px;color:var(--ink)}
-@media(max-width:650px){.clarified-funding .funding-stages{grid-template-columns:1fr;gap:10px}.clarified-funding .funding-stages li{padding:6px 0 16px 12px;border-top:0;border-left:2px solid var(--blue)}.clarified-funding .funding-stages li:not(:last-child)::after{content:"↓";right:auto;left:-8px;top:auto;bottom:-9px;background:var(--paper);line-height:1}.funding-stages li>small{font-size:13px}.funding-comparison table{font-size:12px}.funding-comparison th,.funding-comparison td{padding:8px 5px}.scope-tools>div>b{font-size:15px}.scope-tools>div>span{font-size:11px}}
+@media(max-width:650px){
+ .clarified-funding .funding-workflow{margin:15px 0 22px}
+ .clarified-funding .funding-stages{grid-template-columns:1fr;gap:0;border-top:2px solid var(--blue);border-bottom:1px solid var(--line)}
+ .clarified-funding .funding-stages li{display:grid;grid-template-columns:24px minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;column-gap:10px;row-gap:4px;align-items:start;padding:14px 0;border:0;border-bottom:1px solid var(--line)}
+ .clarified-funding .funding-stages li:last-child{border-bottom:0}
+ .clarified-funding .funding-step-num{grid-column:1;grid-row:1/-1;align-self:start;padding-top:3px;font-size:11px;letter-spacing:.03em;position:relative}
+ .clarified-funding .funding-stages li>strong{grid-column:2;grid-row:1/-1;align-self:start;font-size:15px;line-height:1.45;padding-top:1px;overflow-wrap:anywhere}
+ .clarified-funding .funding-stages li>b{grid-column:3;grid-row:1;font-size:clamp(17px,4vw,21px);line-height:1.35;overflow-wrap:anywhere}
+ .clarified-funding .funding-stages li>small{grid-column:3;grid-row:2;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+ .clarified-funding .funding-stages li:not(:last-child)::after{content:"↓";right:auto;left:0;top:auto;bottom:-8px;width:24px;text-align:center;background:var(--plate);font-size:13px;line-height:1;z-index:1}
+ .clarified-funding .funding-split{height:17px;margin-top:11px}
+ .clarified-funding .funding-split::before{height:12px;top:-12px}
+ .clarified-funding .funding-outcomes{gap:10px}
+ .clarified-funding .funding-outcome{padding:9px 10px}
+ .clarified-funding .funding-outcome>strong{font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+ .funding-comparison table{font-size:12px}.funding-comparison th,.funding-comparison td{padding:8px 5px}.scope-tools>div>b{font-size:15px}.scope-tools>div>span{font-size:11px}
+}
+@media(max-width:370px){
+ .clarified-funding .funding-stages li{grid-template-columns:18px minmax(0,.85fr) minmax(0,1.15fr);column-gap:7px;padding-block:12px}
+ .clarified-funding .funding-stages li:not(:last-child)::after{width:18px}
+ .clarified-funding .funding-stages li>strong{font-size:14px}
+ .clarified-funding .funding-stages li>b{font-size:16px}
+}
 
 /* Fourth editorial review: put the course project in the foreground. */
 .thesis-question-block{border-left:1px solid var(--line);padding:5px 0 5px 13px;margin:12px 0 16px}
