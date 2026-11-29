@@ -1070,3 +1070,14 @@ html[lang=en] .mast-inner nav a{font-size:13px;padding-inline:8px}
 .iteration-exhibit h4{margin:18px 0 8px}
 .iteration-exhibit blockquote{margin:12px 0;padding:12px 18px;border-left:2px solid var(--blue);font-size:.9em;line-height:1.8}
 .iteration-exhibit img{width:100%;height:auto}
+
+/* Audit: retain four existing symbolic illustrations outside the folded summary,
+   and mark the observation questions alongside the actual charts. */
+.project-focus-heading,.chart-observation-heading{display:flex;align-items:center;gap:10px;min-width:0}
+.project-focus-heading .editorial-glyph{width:36px;height:30px}
+.chart-observation-heading .editorial-glyph{width:35px;height:29px}
+.chart-observation{margin:14px 0 22px;max-width:900px}
+.chart-observation .observation-question-label{display:inline-block}
+.section .chart-observation p:not(.viz-caption):not(.source):not(.zoom-hint):not(.swipe-hint){margin:4px 0 1px}
+.iteration-exhibit{border-top:1px solid var(--line)}
+@media(max-width:540px){.project-focus-heading .editorial-glyph,.chart-observation-heading .editorial-glyph{width:29px;height:25px}}
