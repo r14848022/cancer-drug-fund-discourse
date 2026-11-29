@@ -1103,3 +1103,78 @@ html[lang=en] .mast-inner nav a{font-size:13px;padding-inline:8px}
 .section .chart-observation p:not(.viz-caption):not(.source):not(.zoom-hint):not(.swipe-hint){margin:4px 0 1px}
 .iteration-exhibit{border-top:1px solid var(--line)}
 @media(max-width:540px){.project-focus-heading .editorial-glyph,.chart-observation-heading .editorial-glyph{width:29px;height:25px}}
+
+/* Conceptual responsibility diagram: directions indicate possible responsibility,
+   not measurements. The same two poles are shared by all three frames. */
+.burden-map{--burden-layout:minmax(125px,.88fr) minmax(210px,1.3fr) minmax(0,1.12fr);border-block:1px solid var(--editorial-rule);font-size:14px}
+.burden-key,.burden-row{display:grid;grid-template-columns:var(--burden-layout);gap:clamp(12px,2vw,24px);align-items:center}
+.burden-key{padding:11px 0 9px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:600}
+.burden-key-graphic{display:grid;gap:6px}
+.burden-question{text-align:center;font-size:12px;color:var(--ink)}
+.burden-poles{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:8px;align-items:end;font-size:11px;line-height:1.35}
+.burden-poles span:last-child{text-align:right}
+.burden-row{padding:15px 0;border-bottom:1px solid var(--line)}
+.burden-row:last-child{border-bottom:0}
+.burden-term{font-weight:650;line-height:1.55;color:var(--text-blue);overflow-wrap:anywhere}
+.burden-visual{min-width:0;display:grid;gap:3px}
+.burden-track{position:relative;height:28px;--route-color:var(--text-orange)}
+.burden-track::before{content:"";position:absolute;left:6px;right:6px;top:50%;height:1px;background:var(--line)}
+.burden-pole{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;border:1px solid var(--muted);background:var(--paper);transform:translateY(-50%);z-index:1}
+.burden-pole.pole-left{left:0}
+.burden-pole.pole-right{right:0}
+.burden-direction{position:absolute;top:calc(50% - 1px);height:2px;width:calc(50% - 17px);background:var(--route-color);z-index:2}
+.to-government .burden-direction{left:16px}
+.to-requester .burden-direction{right:16px}
+.burden-direction::after{content:"";position:absolute;top:-3px;width:8px;height:8px;border-top:2px solid var(--route-color);border-right:2px solid var(--route-color);transform:rotate(45deg)}
+.to-government .burden-direction::after{left:0;transform:rotate(-135deg)}
+.to-requester .burden-direction::after{right:0}
+.to-government .pole-left,.to-requester .pole-right{border:2px solid var(--route-color);background:var(--route-color);box-shadow:0 0 0 3px var(--paper)}
+.undetermined .burden-track::before{background:none;height:0;border-top:1px dashed var(--muted)}
+.burden-unknown{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:25px;height:25px;background:var(--paper);border:1px dashed var(--muted);border-radius:50%;font:600 16px/1 var(--serif);color:var(--muted)}
+.burden-result{font-family:var(--serif);font-weight:650;color:var(--text-orange);font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.to-government .burden-result{text-align:left}
+.to-requester .burden-result{text-align:right}
+.undetermined .burden-result{text-align:center;color:var(--muted)}
+#s3 .burden-row .burden-explanation{font-size:13px;line-height:1.6;margin:0;color:var(--ink);overflow-wrap:anywhere}
+.burden-row .gloss{font-size:inherit}
+@media(max-width:760px){
+ .burden-map{font-size:14px}
+ .burden-key{display:block;padding:9px 0 8px}
+ .burden-key-term,.burden-key-reason{display:none}
+ .burden-question{font-size:12px}
+ .burden-poles{font-size:11px}
+ .burden-row{grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 0 13px}
+ .burden-term{font-size:15px}
+ .burden-visual{gap:1px}
+ .burden-track{height:26px}
+ .burden-result{font-size:13px}
+ #s3 .burden-row .burden-explanation{font-size:12px;line-height:1.55;margin:5px 0 0}
+}
+/* Keep the thesis-to-tools relationship a supporting illustration. */
+.scope-map{max-width:610px;margin-inline:auto!important}
+.scope-map .feature-heading{gap:10px;margin-bottom:10px}
+.scope-map .feature-heading h3{font-size:clamp(17px,2vw,23px)}
+.scope-map .feature-heading .viz-kicker{font-size:11px}
+.scope-map .scope-map-flow{max-width:470px;margin:10px auto 12px}
+.scope-map .scope-node{width:min(88%,340px);padding:5px 9px;gap:1px}
+.scope-map .scope-node strong{font-size:14px;line-height:1.4}
+.scope-map .scope-node small{font-size:11px;line-height:1.5}
+.scope-map .scope-arrow{font-size:15px;line-height:1.15}
+.scope-map .scope-branch{height:13px;margin-top:6px}
+.scope-map .scope-branch::before{height:6px;top:-7px}
+.scope-map .scope-branch::after{height:13px}
+.scope-map .scope-tools{gap:7px}
+.scope-map .scope-tools>div{padding:5px 2px;gap:1px}
+.scope-map .scope-tools>div>b{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.scope-map .scope-tools>div>span{font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+.scope-map .viz-caption{font-size:12px!important;margin-top:9px!important;padding-top:8px!important}
+@media(max-width:650px){
+ .scope-map{max-width:330px}
+ .scope-map .feature-heading h3{font-size:17px}
+ .scope-map .scope-map-flow{max-width:300px}
+ .scope-map .scope-node{width:90%;padding:5px 7px}
+ .scope-map .scope-node strong{font-size:13px}
+ .scope-map .scope-node small{font-size:10px}
+ .scope-map .scope-tools>div>b{font-size:12px}
+ .scope-map .scope-tools>div>span{font-size:10px}
+}

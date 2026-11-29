@@ -193,7 +193,7 @@ observeScrollCue(document.querySelector('.legitimation-study'),'art');
 for(const [selector,itemSelector] of [
  ['.objectives-display','.objective-row'],['.research-observations','.evidence-observation'],
  ['.research-links','.study-link'],['.typographic-steps',':scope > div'],
- ['.funding-figure','.route-path'],['.argument-figure','tbody tr'],['.scope-figure','.scope-row']
+ ['.funding-figure','.route-path'],['.argument-figure','.burden-row'],['.scope-figure','.scope-row']
 ]){
  const group=document.querySelector(selector);if(!group)continue;
  const items=[...group.querySelectorAll(itemSelector)];if(!items.length)continue;
