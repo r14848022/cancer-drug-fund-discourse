@@ -1196,3 +1196,8 @@ html[lang=en] .mast-inner nav a{font-size:13px;padding-inline:8px}
  .scope-map .scope-node strong{font-size:11px}
  .scope-map .scope-tools>div>b{font-size:11px}
 }
+
+/* Keep meaningful Chinese phrases together in the scope diagram. */
+.scope-map .scope-node strong{text-wrap:balance}
+.scope-map .scope-phrase{display:inline-block;white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
+.scope-map .scope-counts>span{text-wrap:balance}
